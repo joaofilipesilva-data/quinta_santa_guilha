@@ -209,16 +209,19 @@
 }
 
 /* Evita que a página role enquanto o menu está aberto. */
-@media (max-width: 1199px) {
-  body:has(.menu-abrir:checked) {
-    overflow: hidden;
-  }
+body:has(.menu-abrir:checked) {
+  overflow: hidden;
 }
 
 /* Em ecrãs largos, o menu passa para a horizontal.
    Abaixo dos 1200px os oito itens já não cabem numa linha,
    por isso o menu continua a abrir pelo botão. */
 @media (min-width: 1200px) {
+  /* O menu está sempre visível: a página volta a poder rolar. */
+  body:has(.menu-abrir:checked) {
+    overflow: visible;
+  }
+
   .menu-botao {
     display: none;
   }
