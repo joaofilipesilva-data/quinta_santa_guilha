@@ -9,7 +9,7 @@
 
 /* Gráfico */
 .grafico {
-  padding: clamp(1.25rem, 4vw, 2rem);
+  padding: 1rem 0.75rem;
   border-radius: var(--raio);
   background-color: var(--branco);
 }
@@ -28,7 +28,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
-  gap: 0.25rem;
+  gap: 2px;
   margin: 1.5rem 0 1.25rem;
   padding: 0;
   list-style: none;
@@ -73,23 +73,23 @@
 }
 
 .grafico__nome {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   font-weight: 600;
 }
 
-/* Telemóveis muito estreitos (320px): os 12 meses só cabem com
-   menos espaço entre as barras e o nome do mês um pouco mais pequeno. */
-@media (max-width: 359px) {
+/* Em telemóveis de 320px, os 12 meses só cabem com pouco espaço entre as barras.
+   A partir de 360px já há espaço para afastar as barras e aumentar o nome do mês. */
+@media (min-width: 360px) {
   .grafico {
-    padding: 1rem 0.75rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
   }
 
   .grafico__meses {
-    gap: 2px;
+    gap: 0.25rem;
   }
 
   .grafico__nome {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 }
 
