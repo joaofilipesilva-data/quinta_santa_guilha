@@ -72,6 +72,8 @@
   opacity: 0.8;
 }
 
+/* Os nomes dos meses são mais pequenos do que o resto do texto: são rótulos
+   curtos (Jan, Fev...) e os 12 têm de caber numa linha num ecrã de 320px. */
 .grafico__nome {
   font-size: 0.65rem;
   font-weight: 600;
@@ -95,7 +97,7 @@
 
 .grafico__horas {
   display: none;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--suave);
 }
 
@@ -197,7 +199,7 @@
   border-radius: 999px;
   background-color: var(--verde-claro);
   color: var(--verde);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 

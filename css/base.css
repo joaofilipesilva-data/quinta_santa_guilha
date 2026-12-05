@@ -70,7 +70,7 @@ html {
 body {
   margin: 0;
   font-family: var(--letra);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--texto);
   background-color: var(--creme);
@@ -238,7 +238,7 @@ address {
 .etiqueta {
   display: block;
   margin-bottom: 0.75rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
