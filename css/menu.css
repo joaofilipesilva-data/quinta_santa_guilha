@@ -148,9 +148,13 @@
   color: var(--palha);
 }
 
+/* A página atual não se distingue só pela cor: leva também sublinhado. */
 .menu__lista a[aria-current="page"],
 .menu__lista .ativo {
   color: var(--palha);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
 /* Submenu de Informações */
