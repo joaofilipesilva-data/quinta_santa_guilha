@@ -1,5 +1,11 @@
 /* Conteúdo da página da quinta */
 
+/* O vídeo de drone fica mais estreito do que o conteúdo e centrado. */
+.quinta__imagem-larga {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
 .quinta__imagem-larga img,
 .quinta__imagem-larga video {
   display: block;
