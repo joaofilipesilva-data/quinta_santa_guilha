@@ -1,0 +1,95 @@
+-- Dados iniciais: as atividades e oito pedidos inventados para testar.
+
+-- Atividades da quinta
+INSERT INTO atividades (codigo, nome, meses, epoca, tipo, resumo, texto, levar) VALUES
+  ('poda-da-vinha', 'Poda da vinha', '1 2', 'inverno', 'quinta',
+   'Aprenda a podar as videiras com quem trabalha a vinha há muitos anos.',
+   'Começamos por ver como ficou a vinha depois do outono. Depois, cada pessoa recebe uma tesoura de poda e aprende que varas cortar e quais deixar para darem uva no ano seguinte.',
+   'Roupa quente, luvas e calçado para terra.'),
+  ('prova-do-azeite-novo', 'Prova do azeite novo', '12 1', 'inverno', 'quinta',
+   'Pão quente, azeite acabado de fazer e queijo da serra, junto à lareira.',
+   'Junto à lareira, prova-se o azeite acabado de chegar do lagar: primeiro simples, depois com pão quente e queijo da serra. Explicamos como se reconhece um bom azeite pelo cheiro e pelo sabor.',
+   'Só o apetite.'),
+  ('passeio-pomar-em-flor', 'Passeio pelo pomar em flor', '3 4', 'primavera', 'quinta',
+   'Um passeio entre as árvores de fruto em flor, com paragem no nogueiral.',
+   'Passeio a pé pela quinta quando o pomar está em flor, com paragem no nogueiral e no olival. É a altura do ano em que a paisagem muda mais de semana para semana.',
+   'Calçado confortável e máquina fotográfica.'),
+  ('caminhada-das-giestas', 'Caminhada das giestas', '5', 'primavera', 'quinta',
+   'Caminhada pela encosta quando a serra fica amarela com as giestas.',
+   'Caminhada pela encosta acima da quinta, entre giestas em flor e com vista sobre o vale do Mondego. O ritmo é calmo e há paragens para descansar.',
+   'Calçado de caminhada, água e chapéu.'),
+  ('apanha-da-cereja', 'Apanha da cereja e da fruta', '6 7', 'verao', 'quinta',
+   'Apanhar a fruta do pomar para o pequeno-almoço e para levar para casa.',
+   'Apanham-se as cerejas e a fruta madura diretamente das árvores do pomar. O que se apanha fica para o pequeno-almoço ou para levar para casa.',
+   'Roupa leve e chapéu.'),
+  ('apanha-dos-figos', 'Apanha dos figos', '8', 'verao', 'quinta',
+   'Figos das figueiras do pátio, para comer frescos ou fazer doce.',
+   'De manhã cedo, antes do calor, apanham-se os figos das figueiras junto ao pátio. Uma parte come-se logo e a outra fica para fazer doce.',
+   'Roupa leve.'),
+  ('apanha-da-uva', 'Apanha da uva', '9', 'outono', 'quinta',
+   'Participe na vindima: de tesoura e cesto na mão, ao longo das filas da vinha.',
+   'De tesoura e cesto na mão, percorrem-se as filas da vinha a cortar os cachos maduros. Os cestos cheios seguem para o lagar, onde depois se faz a pisa.',
+   'Roupa que possa sujar, chapéu e, se quiser, luvas.'),
+  ('pisa-das-uvas', 'Pisa das uvas', '9', 'outono', 'quinta',
+   'No fim da vindima, as uvas pisam-se como antigamente, a pé descalço.',
+   'No fim da vindima, as uvas pisam-se a pé descalço, como se fazia antigamente, até o mosto começar a correr. É a atividade preferida das crianças.
+Depois da pisa, o bagaço vai para a prensa de madeira do lagar, para tirar o resto do mosto.',
+   'Calções ou roupa que se possa arregaçar.'),
+  ('apanha-da-noz', 'Apanha da noz', '10', 'outono', 'quinta',
+   'Apanhar as nozes que caem no nogueiral e pô-las a secar.',
+   'Apanham-se as nozes que caem no nogueiral, separam-se da casca verde e põem-se a secar ao sol.',
+   'Luvas: a casca verde da noz mancha as mãos.'),
+  ('apanha-da-azeitona', 'Apanha da azeitona', '11', 'outono', 'quinta',
+   'Varejar as oliveiras, apanhar a azeitona dos panos e acompanhá-la até ao lagar.',
+   'Estendem-se os panos debaixo das oliveiras e varejam-se os ramos para a azeitona cair. Depois apanha-se dos panos e enchem-se as sacas que seguem para o lagar.',
+   'Roupa quente e luvas.'),
+  ('magusto', 'Magusto de São Martinho', '11', 'outono', 'quinta',
+   'Castanhas assadas na fogueira, ao fim do dia de apanha.',
+   'Ao fim de um dia de apanha, assam-se castanhas na fogueira e conta-se como correu o dia. Pelo São Martinho é tradição em toda a região.',
+   'Um agasalho para a noite.');
+
+-- Pacotes extra (pagos à parte)
+INSERT INTO atividades (codigo, nome, meses, epoca, tipo, descricao) VALUES
+  ('pacote-neve', 'Serra com neve: ski e trenó', '12 1 2 3 4', 'inverno', 'pacote',
+   'A aula de grupo custa 55 € por pessoa, é dada pela escola de ski da estância, a partir dos 4 anos, e paga-se lá. Só acontece com neve. Diga-nos na mensagem o que querem fazer (ski, snowboard ou trenó) e quantos vão à aula.'),
+  ('pacote-serra', 'Visita guiada à Serra da Estrela', '1 2 3 4 5 6 7 8 9 10 11 12', 'todo-o-ano', 'pacote',
+   'Dia inteiro, com guia e transporte a partir da quinta. Preço sob consulta.'),
+  ('pacote-vinhos', 'Prova de vinhos na Quinta Madre de Água', '1 2 3 4 5 6 7 8 9 10 11 12', 'todo-o-ano', 'pacote',
+   '30 € por adulto · 20% de desconto a partir de 4 pessoas. Às 15:00 ou às 16:00: diga-nos na mensagem a hora e o idioma (português ou inglês).'),
+  ('pacote-queijaria', 'Visita à Queijaria Vale da Estrela', '11 12 1 2 3 4', 'outono', 'pacote',
+   'Visita guiada à produção do queijo Serra da Estrela DOP, em Mangualde. A hora é combinada com a queijaria. Preço sob consulta.');
+
+-- Pedidos de exemplo. O 6 coincide com o 5 (confirmado): o admin não o deixa confirmar.
+INSERT INTO reservas (nome, email, telefone, chegada, partida, hospedes, criancas, mensagem, estado) VALUES
+  ('Marta Ribeiro', 'marta.ribeiro@exemplo.pt', '912345678', '2026-12-18', '2026-12-22', 2, 1,
+   'Vamos com a nossa filha de 6 anos.', 'confirmada'),
+  ('Tiago Fonseca', 'tiago.fonseca@exemplo.pt', NULL,        '2027-01-09', '2027-01-12', 2, 0,
+   NULL, 'pendente'),
+  ('Inês Carvalho', 'ines.carvalho@exemplo.pt', '+351 934 111 222', '2026-12-20', '2026-12-23', 3, 0,
+   'Somos três amigas.', 'recusada'),
+  ('Rui Matos', 'rui.matos@exemplo.pt', '963 222 333', '2027-02-12', '2027-02-15', 2, 2,
+   'Vamos com os nossos filhos de 8 e 10 anos.', 'pendente'),
+  ('Sofia Almeida', 'sofia.almeida@exemplo.pt', '918765432', '2027-03-19', '2027-03-22', 2, 0,
+   'É o nosso aniversário de casamento.', 'confirmada'),
+  ('Pedro Costa', 'pedro.costa@exemplo.pt', '927 555 444', '2027-03-20', '2027-03-23', 1, 0,
+   NULL, 'pendente'),
+  ('Carla Nunes', 'carla.nunes@exemplo.pt', '+351 965 123 456', '2027-09-17', '2027-09-20', 3, 0,
+   'Queremos participar na vindima.', 'pendente'),
+  ('Hugo Pereira', 'hugo.pereira@exemplo.pt', NULL, '2027-10-08', '2027-10-10', 2, 0,
+   NULL, 'recusada');
+
+-- O id de cada atividade busca-se pelo código.
+INSERT INTO reserva_atividades (reserva_id, atividade_id, dia, pessoas) VALUES
+  (1, (SELECT id FROM atividades WHERE codigo = 'prova-do-azeite-novo'),  '2026-12-19', NULL),
+  (1, (SELECT id FROM atividades WHERE codigo = 'pacote-serra'),          '2026-12-20', 3),
+  (2, (SELECT id FROM atividades WHERE codigo = 'poda-da-vinha'),         '2027-01-10', NULL),
+  (2, (SELECT id FROM atividades WHERE codigo = 'pacote-neve'),           '2027-01-11', 2),
+  (3, (SELECT id FROM atividades WHERE codigo = 'pacote-vinhos'),         '2026-12-21', 3),
+  (4, (SELECT id FROM atividades WHERE codigo = 'poda-da-vinha'),         '2027-02-13', NULL),
+  (4, (SELECT id FROM atividades WHERE codigo = 'pacote-neve'),           '2027-02-14', 4),
+  (5, (SELECT id FROM atividades WHERE codigo = 'passeio-pomar-em-flor'), '2027-03-20', NULL),
+  (5, (SELECT id FROM atividades WHERE codigo = 'pacote-vinhos'),         '2027-03-21', 2),
+  (6, (SELECT id FROM atividades WHERE codigo = 'pacote-queijaria'),      '2027-03-21', 1),
+  (7, (SELECT id FROM atividades WHERE codigo = 'apanha-da-uva'),         '2027-09-18', NULL),
+  (7, (SELECT id FROM atividades WHERE codigo = 'pisa-das-uvas'),         '2027-09-19', NULL),
+  (8, (SELECT id FROM atividades WHERE codigo = 'apanha-da-noz'),         '2027-10-09', NULL);
