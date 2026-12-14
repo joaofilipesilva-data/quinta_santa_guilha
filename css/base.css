@@ -45,6 +45,9 @@
   --suave: #665f57;
   --branco: #ffffff;
   --palha: #76521c;
+  --erro: #b3261e;
+  --erro-fundo: #fdf3f2;
+  --borda: #8a8178;        /* Borda dos campos: contraste de 3:1 com o branco. */
 
   --letra: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --letra-titulos: "Marcellus", Georgia, "Times New Roman", serif;
