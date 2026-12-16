@@ -5,7 +5,7 @@ DROP TABLE IF EXISTS reserva_atividades;
 DROP TABLE IF EXISTS reservas;
 DROP TABLE IF EXISTS atividades;
 
--- Atividades da quinta (o admin edita-as) e pacotes extra (fixos).
+-- Atividades da quinta (o admin edita-as e arquiva-as) e pacotes extra (fixos).
 CREATE TABLE atividades (
   id        INTEGER PRIMARY KEY AUTOINCREMENT,
   codigo    TEXT    NOT NULL UNIQUE,          -- "apanha-da-uva", "pacote-neve"
@@ -16,7 +16,8 @@ CREATE TABLE atividades (
   descricao TEXT,                             -- texto curto mostrado no formulário (pacotes)
   resumo    TEXT,                             -- frase do cartão em O ano na quinta
   texto     TEXT,                             -- texto de "Ver como é" (cada linha é um parágrafo)
-  levar     TEXT                              -- "O que levar"
+  levar     TEXT,                             -- "O que levar"
+  arquivada_em TEXT                           -- NULL: ativa; data: arquivada (deixa de aparecer no site)
 );
 
 -- Pedido de reserva: quem e que noites (a noite da partida não conta).
@@ -39,7 +40,7 @@ CREATE TABLE reservas (
 CREATE TABLE reserva_atividades (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
   reserva_id   INTEGER NOT NULL REFERENCES reservas(id),
-  atividade_id INTEGER NOT NULL REFERENCES atividades(id),   -- não se apaga uma atividade já pedida
+  atividade_id INTEGER NOT NULL REFERENCES atividades(id),   -- as atividades arquivam-se, não se apagam
   dia          TEXT    NOT NULL,
   pessoas      INTEGER CHECK (pessoas >= 1),                 -- só nos pacotes
   UNIQUE (reserva_id, atividade_id)

@@ -1,5 +1,5 @@
 <?php
-// Nomes dos meses e a função que os escreve por extenso (reservar.php e ano-na-quinta.php).
+// Nomes dos meses e a função que os escreve por extenso (reservar.php, ano-na-quinta.php e admin).
 
 $nomesMeses = [1 => 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];

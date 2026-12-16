@@ -1,0 +1,396 @@
+/* Área de administração. Usa as variáveis e os botões de base.css.
+   Não precisa de ser responsiva (é usada no computador), mas não pode ter
+   scroll horizontal a 1024px: as tabelas ficam num contentor com overflow-x. */
+
+.admin {
+  background-color: var(--creme);
+}
+
+.admin h1 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+/* Cabeçalho com o menu */
+.admin-topo {
+  background-color: var(--verde);
+  color: var(--branco);
+}
+
+.admin-topo__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  min-height: var(--cabecalho);
+}
+
+.admin-topo__marca {
+  margin: 0;
+  font-family: var(--letra-titulos);
+  font-size: 1.25rem;
+}
+
+.admin-topo__marca span {
+  margin-left: 0.4rem;
+  font-family: var(--letra);
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.admin-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-menu form {
+  margin: 0;
+}
+
+.admin-menu a,
+.admin-menu__sair {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--branco);
+  font-family: var(--letra);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-menu a:hover,
+.admin-menu__sair:hover {
+  text-decoration: underline;
+}
+
+/* A página atual: sublinhado grosso, não só uma cor diferente. */
+.admin-menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+
+.admin-topo :focus-visible {
+  outline-color: var(--branco);
+}
+
+/* Conteúdo */
+.admin-conteudo {
+  padding-block: 2.5rem 4rem;
+}
+
+.admin-conteudo__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-conteudo__cabeca h1 {
+  margin: 0;
+}
+
+/* Frase por baixo do título (ex.: onde aparecem as atividades). */
+.admin-conteudo__nota {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--suave);
+}
+
+/* Mensagens (sucesso e erro): texto e borda, não só cor. */
+.aviso {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid currentColor;
+  border-left-width: 4px;
+  border-radius: var(--raio);
+  font-weight: 600;
+}
+
+.aviso--sucesso {
+  background-color: var(--verde-claro);
+  color: var(--verde);
+}
+
+.aviso--erro {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+
+/* Filtro dos pedidos por estado */
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.filtro a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background-color: var(--branco);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.filtro a[aria-current="page"] {
+  border-color: var(--verde);
+  background-color: var(--verde);
+  color: var(--branco);
+  font-weight: 600;
+}
+
+/* Tabelas */
+.tabela-contentor {
+  overflow-x: auto;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela th {
+  background-color: var(--pedra);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabela td a {
+  overflow-wrap: anywhere;
+}
+
+.tabela__mensagem {
+  margin: 0.4rem 0 0;
+  color: var(--suave);
+  font-style: italic;
+}
+
+.tabela__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tabela__acoes form {
+  margin: 0;
+}
+
+/* Estado do pedido: o texto diz o estado; a cor e a borda só ajudam. */
+.estado {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado--pendente {
+  background-color: #fbf3e4;
+  color: var(--palha);
+}
+
+.estado--confirmada {
+  background-color: var(--verde-claro);
+  color: var(--verde);
+}
+
+.estado--recusada {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+
+/* Estado da atividade: ativa ou arquivada. */
+.estado--ativa {
+  background-color: var(--verde-claro);
+  color: var(--verde);
+}
+
+.estado--arquivada {
+  background-color: #ececec;
+  color: #555;
+}
+
+/* A atividade arquivada fica a cinzento, mas continua com o texto "Arquivada". */
+.tabela__linha--arquivada td {
+  color: #555;
+}
+
+/* Botões mais pequenos, para caberem nas linhas da tabela (continuam com 44px de altura). */
+.botao--pequeno {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.botao--perigo {
+  border-color: var(--erro);
+  background-color: transparent;
+  color: var(--erro);
+}
+
+.botao--perigo:hover {
+  border-color: var(--erro);
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+
+/* Formulários do admin (entrar e atividade) */
+.cartao-admin {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+}
+
+.formulario-admin {
+  max-width: 42rem;
+}
+
+.formulario-admin__nota {
+  margin: 0;
+  color: var(--suave);
+}
+
+.formulario-admin__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label,
+.cartao-admin legend {
+  font-weight: 600;
+}
+
+.campo__nota,
+.campo__ajuda {
+  margin: 0;
+  font-weight: 400;
+  color: var(--suave);
+}
+
+.campo__ajuda {
+  font-size: 0.875rem;
+}
+
+.campo__obrigatorio {
+  color: var(--erro);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.campo [aria-invalid="true"],
+.cartao-admin fieldset[aria-describedby] {
+  border-color: var(--erro);
+  background-color: var(--erro-fundo);
+}
+
+.campo__erro {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--erro);
+}
+
+.cartao-admin fieldset {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.cartao-admin fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-right: 1.25rem;
+  cursor: pointer;
+}
+
+.cartao-admin input[type="checkbox"],
+.cartao-admin input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--verde);
+}
+
+/* 12 meses em 4 colunas de 3, pela ordem do ano. */
+.meses__grelha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Página de entrar: um só cartão ao centro. */
+.entrar {
+  width: min(100% - 2.5rem, 24rem);
+  margin: 4rem auto;
+}
+
+.entrar h1 {
+  margin-bottom: 0.25rem;
+}
+
+.entrar__subtitulo {
+  color: var(--suave);
+}

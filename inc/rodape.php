@@ -38,6 +38,9 @@
     </div>
     <div class="rodape__fim contentor">
       <p>&copy; 2026 Quinta de Santa Guilha · Alojamento Local n.º 000000/AL</p>
-      <a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a>
+      <ul class="rodape__fim-ligacoes">
+        <li><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></li>
+        <li><a href="admin/">Área reservada</a></li>
+      </ul>
     </div>
   </footer>

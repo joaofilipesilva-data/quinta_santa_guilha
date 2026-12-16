@@ -21,7 +21,8 @@ $erroBd     = '';
 try {
     require __DIR__ . '/bd/ligacao.php';
 
-    $atividades = $bd->query("SELECT * FROM atividades WHERE tipo = 'quinta' ORDER BY id")->fetchAll();
+    // As arquivadas no admin não aparecem.
+    $atividades = $bd->query("SELECT * FROM atividades WHERE tipo = 'quinta' AND arquivada_em IS NULL ORDER BY id")->fetchAll();
     foreach ($atividades as $atividade) {
         $porEpoca[$atividade['epoca']][] = $atividade;
     }
@@ -355,7 +356,7 @@ try {
         <a class="detalhe__fechar" href="#cartao-serra-guiada" aria-label="Fechar">×</a>
         <figure class="detalhe__media">
           <img src="images/serra-estrela-vale.jpg" alt="Vista do alto da Serra da Estrela, com rochas de granito, uma lagoa com barragem e uma estrada a descer o vale" width="500" height="500" loading="lazy">
-          <figcaption>A Serra da Estrela vista lá de cima, com uma das lagoas e a estrada a descer o vale.</figcaption>
+          <figcaption>A Serra da Estrela vista lá de cima, com uma das lagoas e a estrada a descer o vale. <span class="detalhe__credito">Foto: Alexandre H, Tripadvisor</span></figcaption>
         </figure>
         <div class="detalhe__texto">
           <span class="etiqueta">Pacote extra · Todo o ano</span>

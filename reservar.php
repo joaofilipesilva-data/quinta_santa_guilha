@@ -48,7 +48,8 @@ $erroBd     = '';
 try {
     require __DIR__ . '/bd/ligacao.php';
 
-    $atividades = $bd->query('SELECT * FROM atividades ORDER BY id')->fetchAll();
+    // As arquivadas no admin não aparecem nem se podem pedir.
+    $atividades = $bd->query('SELECT * FROM atividades WHERE arquivada_em IS NULL ORDER BY id')->fetchAll();
     foreach ($atividades as $atividade) {
         $porId[$atividade['id']] = $atividade;
         $grupo = $atividade['tipo'] === 'pacote' ? 'pacote' : $atividade['epoca'];
