@@ -1,3 +1,4 @@
+<?php $paginaAtual = 'regiao'; ?>
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -14,47 +15,14 @@
 <body>
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-  <header class="cabecalho">
-    <div class="cabecalho__barra contentor">
-      <input type="checkbox" id="menu-abrir" class="menu-abrir" aria-label="Abrir o menu">
-      <a class="marca" href="index.html">
-        <img src="images/logo-96.png" alt="" width="44" height="44">
-        <span>Quinta de Santa Guilha</span>
-      </a>
-      <label for="menu-abrir" class="menu-botao">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
-      <nav class="menu" aria-label="Menu principal">
-        <ul class="menu__lista">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="casa.html">A Casa</a></li>
-          <li><a href="quinta.html">A Quinta</a></li>
-          <li><a href="ano-na-quinta.html">O ano na quinta</a></li>
-          <li><a href="regiao.html" aria-current="page">Região</a></li>
-          <li><a href="galeria.html">Galeria</a></li>
-          <li class="menu__sub">
-            <details>
-              <summary>Informações</summary>
-              <ul>
-                <li><a href="sobre-nos.html">Sobre nós</a></li>
-                <li><a href="perguntas-frequentes.html">Perguntas frequentes</a></li>
-              </ul>
-            </details>
-          </li>
-        </ul>
-        <a class="botao menu__reservar" href="reservar.html">Reservar</a>
-      </nav>
-    </div>
-  </header>
+<?php require __DIR__ . '/inc/cabecalho.php'; ?>
 
   <main id="conteudo">
     <div class="pagina-topo">
       <div class="contentor">
         <nav class="migalhas" aria-label="Está aqui">
           <ol>
-            <li><a href="index.html">Início</a></li>
+            <li><a href="index.php">Início</a></li>
             <li aria-current="page">Região</li>
           </ol>
         </nav>
@@ -140,52 +108,11 @@
       <div class="contentor">
         <h2 id="titulo-chamada">Venha passar uns dias na quinta</h2>
         <p>Diga-nos as datas e quantas pessoas vêm. Respondemos com a disponibilidade e o preço da estadia.</p>
-        <a class="botao botao--claro" href="reservar.html">Reservar</a>
+        <a class="botao botao--claro" href="reservar.php">Reservar</a>
       </div>
     </section>
   </main>
 
-  <footer class="rodape">
-    <div class="rodape__grelha contentor">
-      <div>
-        <a class="marca" href="index.html">
-          <img src="images/logo-96.png" alt="" width="44" height="44">
-          <span>Quinta de Santa Guilha</span>
-        </a>
-        <p class="rodape__frase">Turismo rural em Gouveia, na encosta da Serra da Estrela.</p>
-      </div>
-      <nav aria-label="Páginas do site">
-        <h2 class="rodape__titulo">A quinta</h2>
-        <ul class="rodape__ligacoes">
-          <li><a href="casa.html">A Casa</a></li>
-          <li><a href="quinta.html">A Quinta</a></li>
-          <li><a href="ano-na-quinta.html">O ano na quinta</a></li>
-          <li><a href="regiao.html">Região</a></li>
-          <li><a href="galeria.html">Galeria</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Informações">
-        <h2 class="rodape__titulo">Informações</h2>
-        <ul class="rodape__ligacoes">
-          <li><a href="sobre-nos.html">Sobre nós</a></li>
-          <li><a href="perguntas-frequentes.html">Perguntas frequentes</a></li>
-          <li><a href="reservar.html">Reservar</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h2 class="rodape__titulo">Contactos</h2>
-        <address>
-          Quinta de Santa Guilha<br>
-          6290-329 Gouveia, Guarda<br>
-          <a href="tel:+351900000000">+351 900 000 000</a><br>
-          <a href="mailto:reservasquintadesantaguilha@gmail.com">reservasquintadesantaguilha@gmail.com</a>
-        </address>
-      </div>
-    </div>
-    <div class="rodape__fim contentor">
-      <p>&copy; 2026 Quinta de Santa Guilha · Alojamento Local n.º 000000/AL</p>
-      <a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a>
-    </div>
-  </footer>
+<?php require __DIR__ . '/inc/rodape.php'; ?>
 </body>
 </html>

@@ -1,3 +1,34 @@
+<?php
+// As atividades da quinta vêm da base: o que o admin criar aparece aqui.
+// Os pacotes, com fotografias e dados próprios, estão escritos à mão.
+
+$paginaAtual = 'ano-na-quinta';   // Para o menu marcar esta página.
+
+require __DIR__ . '/inc/meses.php';
+
+$epocas = [
+    'inverno'    => 'Inverno <small>dezembro a fevereiro</small>',
+    'primavera'  => 'Primavera <small>março a maio</small>',
+    'verao'      => 'Verão <small>junho a agosto</small>',
+    'outono'     => 'Outono <small>setembro a novembro</small>',
+    'todo-o-ano' => 'Todo o ano',
+];
+
+$atividades = [];
+$porEpoca   = [];   // As atividades agrupadas pela época.
+$erroBd     = '';
+
+try {
+    require __DIR__ . '/bd/ligacao.php';
+
+    $atividades = $bd->query("SELECT * FROM atividades WHERE tipo = 'quinta' ORDER BY id")->fetchAll();
+    foreach ($atividades as $atividade) {
+        $porEpoca[$atividade['epoca']][] = $atividade;
+    }
+} catch (RuntimeException $e) {
+    $erroBd = 'De momento não é possível mostrar as atividades da quinta.';
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -15,48 +46,15 @@
 <body>
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-  <header class="cabecalho">
-    <div class="cabecalho__barra contentor">
-      <input type="checkbox" id="menu-abrir" class="menu-abrir" aria-label="Abrir o menu">
-      <a class="marca" href="index.html">
-        <img src="images/logo-96.png" alt="" width="44" height="44">
-        <span>Quinta de Santa Guilha</span>
-      </a>
-      <label for="menu-abrir" class="menu-botao">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
-      <nav class="menu" aria-label="Menu principal">
-        <ul class="menu__lista">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="casa.html">A Casa</a></li>
-          <li><a href="quinta.html">A Quinta</a></li>
-          <li><a href="ano-na-quinta.html" aria-current="page">O ano na quinta</a></li>
-          <li><a href="regiao.html">Região</a></li>
-          <li><a href="galeria.html">Galeria</a></li>
-          <li class="menu__sub">
-            <details>
-              <summary>Informações</summary>
-              <ul>
-                <li><a href="sobre-nos.html">Sobre nós</a></li>
-                <li><a href="perguntas-frequentes.html">Perguntas frequentes</a></li>
-              </ul>
-            </details>
-          </li>
-        </ul>
-        <a class="botao menu__reservar" href="reservar.html">Reservar</a>
-      </nav>
-    </div>
-  </header>
+<?php require __DIR__ . '/inc/cabecalho.php'; ?>
 
   <main id="conteudo">
     <div class="pagina-topo">
       <div class="contentor">
         <nav class="migalhas" aria-label="Está aqui">
           <ol>
-            <li><a href="index.html">Início</a></li>
-            <li><a href="quinta.html">A Quinta</a></li>
+            <li><a href="index.php">Início</a></li>
+            <li><a href="quinta.php">A Quinta</a></li>
             <li aria-current="page">O ano na quinta</li>
           </ol>
         </nav>
@@ -225,92 +223,29 @@
         </div>
 
         <div class="atividades">
-          <section class="estacao" aria-labelledby="titulo-inverno">
-            <h2 id="titulo-inverno">Inverno <small>dezembro a fevereiro</small></h2>
+<?php if ($erroBd !== '') { ?>
+          <p role="alert"><?= $erroBd ?></p>
+<?php } ?>
+<?php foreach ($epocas as $epoca => $titulo) {
+        if (!isset($porEpoca[$epoca])) {
+            continue;   // Época sem atividades: não aparece.
+        } ?>
+          <section class="estacao" aria-labelledby="titulo-<?= $epoca ?>">
+            <h2 id="titulo-<?= $epoca ?>"><?= $titulo ?></h2>
             <ul class="atividades__lista">
-              <li class="atividade" data-meses="1 2" id="cartao-poda-da-vinha">
-                <span class="atividade__meses">Janeiro e fevereiro</span>
-                <h3>Poda da vinha</h3>
-                <p>Aprenda a podar as videiras com quem trabalha a vinha há muitos anos.</p>
-                <a class="atividade__abrir" href="#poda-da-vinha">Ver como é<span class="visualmente-oculto">: Poda da vinha</span></a>
+<?php   foreach ($porEpoca[$epoca] as $atividade) {
+            $codigo = $atividade['codigo'];
+            $nome   = htmlspecialchars($atividade['nome']); ?>
+              <li class="atividade" data-meses="<?= $atividade['meses'] ?>" id="cartao-<?= $codigo ?>">
+                <span class="atividade__meses"><?= textoMeses($atividade['meses'], $nomesMeses) ?></span>
+                <h3><?= $nome ?></h3>
+                <p><?= htmlspecialchars($atividade['resumo'] ?? '') ?></p>
+                <a class="atividade__abrir" href="#<?= $codigo ?>">Ver como é<span class="visualmente-oculto">: <?= $nome ?></span></a>
               </li>
-              <li class="atividade" data-meses="12 1" id="cartao-prova-do-azeite-novo">
-                <span class="atividade__meses">Dezembro e janeiro</span>
-                <h3>Prova do azeite novo</h3>
-                <p>Pão quente, azeite acabado de fazer e queijo da serra, junto à lareira.</p>
-                <a class="atividade__abrir" href="#prova-do-azeite-novo">Ver como é<span class="visualmente-oculto">: Prova do azeite novo</span></a>
-              </li>
+<?php   } ?>
             </ul>
           </section>
-          <section class="estacao" aria-labelledby="titulo-primavera">
-            <h2 id="titulo-primavera">Primavera <small>março a maio</small></h2>
-            <ul class="atividades__lista">
-              <li class="atividade" data-meses="3 4" id="cartao-passeio-pomar-em-flor">
-                <span class="atividade__meses">Março e abril</span>
-                <h3>Passeio pelo pomar em flor</h3>
-                <p>Um passeio entre as árvores de fruto em flor, com paragem no nogueiral.</p>
-                <a class="atividade__abrir" href="#passeio-pomar-em-flor">Ver como é<span class="visualmente-oculto">: Passeio pelo pomar em flor</span></a>
-              </li>
-              <li class="atividade" data-meses="5" id="cartao-caminhada-das-giestas">
-                <span class="atividade__meses">Maio</span>
-                <h3>Caminhada das giestas</h3>
-                <p>Caminhada pela encosta quando a serra fica amarela com as giestas.</p>
-                <a class="atividade__abrir" href="#caminhada-das-giestas">Ver como é<span class="visualmente-oculto">: Caminhada das giestas</span></a>
-              </li>
-            </ul>
-          </section>
-          <section class="estacao" aria-labelledby="titulo-verao">
-            <h2 id="titulo-verao">Verão <small>junho a agosto</small></h2>
-            <ul class="atividades__lista">
-              <li class="atividade" data-meses="6 7" id="cartao-apanha-da-fruta">
-                <span class="atividade__meses">Junho e julho</span>
-                <h3>Apanha da cereja e da fruta</h3>
-                <p>Apanhar a fruta do pomar para o pequeno-almoço e para levar para casa.</p>
-                <a class="atividade__abrir" href="#apanha-da-fruta">Ver como é<span class="visualmente-oculto">: Apanha da cereja e da fruta</span></a>
-              </li>
-              <li class="atividade" data-meses="8" id="cartao-apanha-dos-figos">
-                <span class="atividade__meses">Agosto</span>
-                <h3>Apanha dos figos</h3>
-                <p>Figos das figueiras do pátio, para comer frescos ou fazer doce.</p>
-                <a class="atividade__abrir" href="#apanha-dos-figos">Ver como é<span class="visualmente-oculto">: Apanha dos figos</span></a>
-              </li>
-            </ul>
-          </section>
-          <section class="estacao" aria-labelledby="titulo-outono">
-            <h2 id="titulo-outono">Outono <small>setembro a novembro</small></h2>
-            <ul class="atividades__lista">
-              <li class="atividade" data-meses="9" id="cartao-apanha-da-uva">
-                <span class="atividade__meses">Setembro</span>
-                <h3>Apanha da uva</h3>
-                <p>Participe na vindima: de tesoura e cesto na mão, ao longo das filas da vinha.</p>
-                <a class="atividade__abrir" href="#apanha-da-uva">Ver como é<span class="visualmente-oculto">: Apanha da uva</span></a>
-              </li>
-              <li class="atividade" data-meses="9" id="cartao-pisa-das-uvas">
-                <span class="atividade__meses">Setembro</span>
-                <h3>Pisa das uvas</h3>
-                <p>No fim da vindima, as uvas pisam-se como antigamente, a pé descalço.</p>
-                <a class="atividade__abrir" href="#pisa-das-uvas">Ver como é<span class="visualmente-oculto">: Pisa das uvas</span></a>
-              </li>
-              <li class="atividade" data-meses="10" id="cartao-apanha-da-noz">
-                <span class="atividade__meses">Outubro</span>
-                <h3>Apanha da noz</h3>
-                <p>Apanhar as nozes que caem no nogueiral e pô-las a secar.</p>
-                <a class="atividade__abrir" href="#apanha-da-noz">Ver como é<span class="visualmente-oculto">: Apanha da noz</span></a>
-              </li>
-              <li class="atividade" data-meses="11" id="cartao-apanha-da-azeitona">
-                <span class="atividade__meses">Novembro</span>
-                <h3>Apanha da azeitona</h3>
-                <p>Varejar as oliveiras, apanhar a azeitona dos panos e acompanhá-la até ao lagar.</p>
-                <a class="atividade__abrir" href="#apanha-da-azeitona">Ver como é<span class="visualmente-oculto">: Apanha da azeitona</span></a>
-              </li>
-              <li class="atividade" data-meses="11" id="cartao-magusto">
-                <span class="atividade__meses">Novembro</span>
-                <h3>Magusto de São Martinho</h3>
-                <p>Castanhas assadas na fogueira, ao fim do dia de apanha.</p>
-                <a class="atividade__abrir" href="#magusto">Ver como é<span class="visualmente-oculto">: Magusto de São Martinho</span></a>
-              </li>
-            </ul>
-          </section>
+<?php } ?>
           <section class="estacao pacotes" aria-labelledby="titulo-pacotes">
             <h2 id="titulo-pacotes">Pacotes extra <small>pagos à parte</small></h2>
             <p class="pacotes__texto">Para completar a estadia, organizamos saídas e provas fora da quinta. O preço é indicado na resposta ao pedido de reserva.</p>
@@ -348,232 +283,42 @@
             <h2 id="titulo-inscricao">Inscrição nas atividades</h2>
             <p>As atividades e os pacotes são para quem tem reserva na quinta. Escolha-os no pedido de reserva.</p>
           </div>
-          <a class="botao botao--claro" href="reservar.html">Reservar</a>
+          <a class="botao botao--claro" href="reservar.php">Reservar</a>
         </aside>
       </div>
     </div>
 
-    <div class="detalhe" id="poda-da-vinha" role="dialog" aria-labelledby="titulo-poda-da-vinha">
-      <a class="detalhe__fundo" href="#cartao-poda-da-vinha" tabindex="-1" aria-hidden="true"></a>
+<?php foreach ($atividades as $atividade) {
+        $codigo = $atividade['codigo'];
+        $quando = textoMeses($atividade['meses'], $nomesMeses); ?>
+    <div class="detalhe" id="<?= $codigo ?>" role="dialog" aria-labelledby="titulo-<?= $codigo ?>">
+      <a class="detalhe__fundo" href="#cartao-<?= $codigo ?>" tabindex="-1" aria-hidden="true"></a>
       <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-poda-da-vinha" aria-label="Fechar">×</a>
+        <a class="detalhe__fechar" href="#cartao-<?= $codigo ?>" aria-label="Fechar">×</a>
         <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Janeiro e fevereiro</span>
-          <h2 id="titulo-poda-da-vinha">Poda da vinha</h2>
-          <p>Começamos por ver como ficou a vinha depois do outono. Depois, cada pessoa recebe uma tesoura de poda e aprende que varas cortar e quais deixar para darem uva no ano seguinte.</p>
+          <span class="etiqueta">Atividade · <?= $quando ?></span>
+          <h2 id="titulo-<?= $codigo ?>"><?= htmlspecialchars($atividade['nome']) ?></h2>
+<?php   // Cada linha do texto é um parágrafo.
+        foreach (explode("\n", $atividade['texto'] ?? '') as $paragrafo) {
+            if (trim($paragrafo) !== '') { ?>
+          <p><?= htmlspecialchars(trim($paragrafo)) ?></p>
+<?php       }
+        } ?>
           <dl class="detalhe__dados">
             <dt>Quando</dt>
-            <dd>Janeiro e fevereiro</dd>
+            <dd><?= $quando ?></dd>
+<?php   if (($atividade['levar'] ?? '') !== '') { ?>
             <dt>O que levar</dt>
-            <dd>Roupa quente, luvas e calçado para terra.</dd>
+            <dd><?= htmlspecialchars($atividade['levar']) ?></dd>
+<?php   } ?>
             <dt>Inscrição</dt>
             <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
           </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
+          <a class="botao" href="reservar.php">Reservar</a>
         </div>
       </div>
     </div>
-    <div class="detalhe" id="prova-do-azeite-novo" role="dialog" aria-labelledby="titulo-prova-do-azeite-novo">
-      <a class="detalhe__fundo" href="#cartao-prova-do-azeite-novo" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-prova-do-azeite-novo" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Dezembro e janeiro</span>
-          <h2 id="titulo-prova-do-azeite-novo">Prova do azeite novo</h2>
-          <p>Junto à lareira, prova-se o azeite acabado de chegar do lagar: primeiro simples, depois com pão quente e queijo da serra. Explicamos como se reconhece um bom azeite pelo cheiro e pelo sabor.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Dezembro e janeiro</dd>
-            <dt>O que levar</dt>
-            <dd>Só o apetite.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="passeio-pomar-em-flor" role="dialog" aria-labelledby="titulo-passeio-pomar-em-flor">
-      <a class="detalhe__fundo" href="#cartao-passeio-pomar-em-flor" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-passeio-pomar-em-flor" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Março e abril</span>
-          <h2 id="titulo-passeio-pomar-em-flor">Passeio pelo pomar em flor</h2>
-          <p>Passeio a pé pela quinta quando o pomar está em flor, com paragem no nogueiral e no olival. É a altura do ano em que a paisagem muda mais de semana para semana.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Março e abril</dd>
-            <dt>O que levar</dt>
-            <dd>Calçado confortável e máquina fotográfica.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="caminhada-das-giestas" role="dialog" aria-labelledby="titulo-caminhada-das-giestas">
-      <a class="detalhe__fundo" href="#cartao-caminhada-das-giestas" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-caminhada-das-giestas" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Maio</span>
-          <h2 id="titulo-caminhada-das-giestas">Caminhada das giestas</h2>
-          <p>Caminhada pela encosta acima da quinta, entre giestas em flor e com vista sobre o vale do Mondego. O ritmo é calmo e há paragens para descansar.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Maio</dd>
-            <dt>O que levar</dt>
-            <dd>Calçado de caminhada, água e chapéu.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="apanha-da-fruta" role="dialog" aria-labelledby="titulo-apanha-da-fruta">
-      <a class="detalhe__fundo" href="#cartao-apanha-da-fruta" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-apanha-da-fruta" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Junho e julho</span>
-          <h2 id="titulo-apanha-da-fruta">Apanha da cereja e da fruta</h2>
-          <p>Apanham-se as cerejas e a fruta madura diretamente das árvores do pomar. O que se apanha fica para o pequeno-almoço ou para levar para casa.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Junho e julho</dd>
-            <dt>O que levar</dt>
-            <dd>Roupa leve e chapéu.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="apanha-dos-figos" role="dialog" aria-labelledby="titulo-apanha-dos-figos">
-      <a class="detalhe__fundo" href="#cartao-apanha-dos-figos" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-apanha-dos-figos" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Agosto</span>
-          <h2 id="titulo-apanha-dos-figos">Apanha dos figos</h2>
-          <p>De manhã cedo, antes do calor, apanham-se os figos das figueiras junto ao pátio. Uma parte come-se logo e a outra fica para fazer doce.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Agosto</dd>
-            <dt>O que levar</dt>
-            <dd>Roupa leve.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="apanha-da-uva" role="dialog" aria-labelledby="titulo-apanha-da-uva">
-      <a class="detalhe__fundo" href="#cartao-apanha-da-uva" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-apanha-da-uva" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Setembro</span>
-          <h2 id="titulo-apanha-da-uva">Apanha da uva</h2>
-          <p>De tesoura e cesto na mão, percorrem-se as filas da vinha a cortar os cachos maduros. Os cestos cheios seguem para o lagar, onde depois se faz a pisa.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Setembro</dd>
-            <dt>O que levar</dt>
-            <dd>Roupa que possa sujar, chapéu e, se quiser, luvas.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="pisa-das-uvas" role="dialog" aria-labelledby="titulo-pisa-das-uvas">
-      <a class="detalhe__fundo" href="#cartao-pisa-das-uvas" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-pisa-das-uvas" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Setembro</span>
-          <h2 id="titulo-pisa-das-uvas">Pisa das uvas</h2>
-          <p>No fim da vindima, as uvas pisam-se a pé descalço, como se fazia antigamente, até o mosto começar a correr. É a atividade preferida das crianças.</p>
-          <p>Depois da pisa, o bagaço vai para a prensa de madeira do lagar, para tirar o resto do mosto.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Setembro</dd>
-            <dt>O que levar</dt>
-            <dd>Calções ou roupa que se possa arregaçar.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="apanha-da-noz" role="dialog" aria-labelledby="titulo-apanha-da-noz">
-      <a class="detalhe__fundo" href="#cartao-apanha-da-noz" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-apanha-da-noz" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Outubro</span>
-          <h2 id="titulo-apanha-da-noz">Apanha da noz</h2>
-          <p>Apanham-se as nozes que caem no nogueiral, separam-se da casca verde e põem-se a secar ao sol.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Outubro</dd>
-            <dt>O que levar</dt>
-            <dd>Luvas: a casca verde da noz mancha as mãos.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="apanha-da-azeitona" role="dialog" aria-labelledby="titulo-apanha-da-azeitona">
-      <a class="detalhe__fundo" href="#cartao-apanha-da-azeitona" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-apanha-da-azeitona" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Novembro</span>
-          <h2 id="titulo-apanha-da-azeitona">Apanha da azeitona</h2>
-          <p>Estendem-se os panos debaixo das oliveiras e varejam-se os ramos para a azeitona cair. Depois apanha-se dos panos e enchem-se as sacas que seguem para o lagar.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Novembro</dd>
-            <dt>O que levar</dt>
-            <dd>Roupa quente e luvas.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
-    <div class="detalhe" id="magusto" role="dialog" aria-labelledby="titulo-magusto">
-      <a class="detalhe__fundo" href="#cartao-magusto" tabindex="-1" aria-hidden="true"></a>
-      <div class="detalhe__caixa">
-        <a class="detalhe__fechar" href="#cartao-magusto" aria-label="Fechar">×</a>
-        <div class="detalhe__texto">
-          <span class="etiqueta">Atividade · Novembro</span>
-          <h2 id="titulo-magusto">Magusto de São Martinho</h2>
-          <p>Ao fim de um dia de apanha, assam-se castanhas na fogueira e conta-se como correu o dia. Pelo São Martinho é tradição em toda a região.</p>
-          <dl class="detalhe__dados">
-            <dt>Quando</dt>
-            <dd>Novembro</dd>
-            <dt>O que levar</dt>
-            <dd>Um agasalho para a noite.</dd>
-            <dt>Inscrição</dt>
-            <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
-          </dl>
-          <a class="botao" href="reservar.html">Reservar</a>
-        </div>
-      </div>
-    </div>
+<?php } ?>
     <div class="detalhe" id="serra-neve" role="dialog" aria-labelledby="titulo-serra-neve">
       <a class="detalhe__fundo" href="#cartao-serra-neve" tabindex="-1" aria-hidden="true"></a>
       <div class="detalhe__caixa">
@@ -600,7 +345,7 @@
             <dt>Inscrição</dt>
             <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
           </dl>
-          <a class="botao" href="reservar.html#pacotes">Reservar</a>
+          <a class="botao" href="reservar.php#pacotes">Reservar</a>
         </div>
       </div>
     </div>
@@ -628,7 +373,7 @@
             <dt>Inscrição</dt>
             <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
           </dl>
-          <a class="botao" href="reservar.html#pacotes">Reservar</a>
+          <a class="botao" href="reservar.php#pacotes">Reservar</a>
         </div>
       </div>
     </div>
@@ -661,7 +406,7 @@
             <dd>Para quem tem reserva na quinta, no formulário de reserva.</dd>
           </dl>
           <div class="detalhe__botoes">
-            <a class="botao" href="reservar.html#pacotes">Reservar</a>
+            <a class="botao" href="reservar.php#pacotes">Reservar</a>
             <a class="botao botao--contorno" href="https://www.portugalbywine.com/pt/experiencias/info/quinta-madre-de-agua-prova-de-vinhos_1360/" target="_blank" rel="noopener">Ver a quinta<span class="visualmente-oculto"> (abre noutra janela)</span></a>
           </div>
         </div>
@@ -692,7 +437,7 @@
             <dd>Para quem tem reserva na quinta, no formulário de reserva. Nós marcamos a visita.</dd>
           </dl>
           <div class="detalhe__botoes">
-            <a class="botao" href="reservar.html#pacotes">Reservar</a>
+            <a class="botao" href="reservar.php#pacotes">Reservar</a>
             <a class="botao botao--contorno" href="https://www.valedaestrela.pt/vale-visitar-turismo/" target="_blank" rel="noopener">Ver a queijaria<span class="visualmente-oculto"> (abre noutra janela)</span></a>
           </div>
         </div>
@@ -700,47 +445,6 @@
     </div>
   </main>
 
-  <footer class="rodape">
-    <div class="rodape__grelha contentor">
-      <div>
-        <a class="marca" href="index.html">
-          <img src="images/logo-96.png" alt="" width="44" height="44">
-          <span>Quinta de Santa Guilha</span>
-        </a>
-        <p class="rodape__frase">Turismo rural em Gouveia, na encosta da Serra da Estrela.</p>
-      </div>
-      <nav aria-label="Páginas do site">
-        <h2 class="rodape__titulo">A quinta</h2>
-        <ul class="rodape__ligacoes">
-          <li><a href="casa.html">A Casa</a></li>
-          <li><a href="quinta.html">A Quinta</a></li>
-          <li><a href="ano-na-quinta.html">O ano na quinta</a></li>
-          <li><a href="regiao.html">Região</a></li>
-          <li><a href="galeria.html">Galeria</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Informações">
-        <h2 class="rodape__titulo">Informações</h2>
-        <ul class="rodape__ligacoes">
-          <li><a href="sobre-nos.html">Sobre nós</a></li>
-          <li><a href="perguntas-frequentes.html">Perguntas frequentes</a></li>
-          <li><a href="reservar.html">Reservar</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h2 class="rodape__titulo">Contactos</h2>
-        <address>
-          Quinta de Santa Guilha<br>
-          6290-329 Gouveia, Guarda<br>
-          <a href="tel:+351900000000">+351 900 000 000</a><br>
-          <a href="mailto:reservasquintadesantaguilha@gmail.com">reservasquintadesantaguilha@gmail.com</a>
-        </address>
-      </div>
-    </div>
-    <div class="rodape__fim contentor">
-      <p>&copy; 2026 Quinta de Santa Guilha · Alojamento Local n.º 000000/AL</p>
-      <a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a>
-    </div>
-  </footer>
+<?php require __DIR__ . '/inc/rodape.php'; ?>
 </body>
 </html>

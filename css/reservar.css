@@ -1,5 +1,26 @@
 /* Página de reservas: o formulário, os contactos e o mapa */
 
+/* Mensagens no topo da página e do formulário (sucesso e erro).
+   Têm texto e borda, para não dependerem só da cor. */
+.aviso {
+  margin: 0 0 2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid currentColor;
+  border-left-width: 4px;
+  border-radius: var(--raio);
+  font-weight: 600;
+}
+
+.aviso--sucesso {
+  background-color: var(--verde-claro);
+  color: var(--verde);
+}
+
+.aviso--erro {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+
 /* minmax(0, 1fr): a coluna encolhe até à largura do ecrã. Só com 1fr,
    alargava para caber os campos de data e saía do ecrã a 320px. */
 .reservar {
@@ -13,6 +34,16 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
+}
+
+.formulario__titulo,
+.formulario__nota,
+.formulario .aviso {
+  margin: 0;
+}
+
+.formulario__nota {
+  color: var(--suave);
 }
 
 .campo {
@@ -32,13 +63,25 @@
   color: var(--suave);
 }
 
+/* Explicação curta por baixo de um campo (ligada a ele pelo aria-describedby). */
+.campo__ajuda {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.875rem;
+}
+
+.campo__obrigatorio {
+  color: var(--erro);
+}
+
+/* A borda usa --borda: com a cor --linha não chegava ao contraste de 3:1. */
 .campo input,
 .campo select,
 .campo textarea {
   width: 100%;
   min-height: 48px;
   padding: 0.7rem 0.85rem;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--borda);
   border-radius: var(--raio);
   background-color: var(--branco);
   color: var(--texto);
@@ -74,30 +117,21 @@
   outline-offset: 0;
 }
 
-/* O erro só aparece depois de a pessoa mexer no campo */
-.campo input:user-invalid {
-  border-color: #b3261e;
-  background-color: #fdf3f2;
-}
-
-.campo__erro {
-  display: none;
-  font-size: 0.85rem;
-  color: #b3261e;
-}
-
-.campo input:user-invalid ~ .campo__erro {
-  display: block;
-}
-
-/* No telefone, mostrar o erro logo que exista texto inválido. */
+/* Erros: os que o PHP encontrou (aria-invalid) e, antes de enviar,
+   os que o navegador já deteta depois de a pessoa mexer no campo. */
+.campo [aria-invalid="true"],
+.campo input:user-invalid,
 .campo input[type="tel"]:invalid:not(:placeholder-shown) {
-  border-color: #b3261e;
-  background-color: #fdf3f2;
+  border-color: var(--erro);
+  background-color: var(--erro-fundo);
 }
 
-.campo input[type="tel"]:invalid:not(:placeholder-shown) ~ .campo__erro {
-  display: block;
+/* A mensagem só existe no HTML quando há erro: o PHP escreve-a junto ao campo. */
+.campo__erro {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--erro);
 }
 
 /* Atividades e pacotes (só para quem reserva) */
@@ -113,43 +147,103 @@
   padding-inline: 0.35rem;
 }
 
-.atividades-escolha .atividades-escolha__nota {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 1rem;
-  margin-bottom: 0.75rem;
-}
-
 .atividades-escolha p {
   margin-bottom: 0.75rem;
   font-size: 0.92rem;
   color: var(--suave);
 }
 
-.opcao {
+.atividades-escolha .atividades-escolha__titulo {
+  margin: 1.25rem 0 0.25rem;
+  font-family: var(--letra);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.atividades-escolha .atividades-escolha__epoca {
+  margin: 0.75rem 0 0.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--palha);
+}
+
+/* O display: flex do .campo anularia o atributo hidden (o seletor do mês só aparece com JavaScript). */
+.campo[hidden] {
+  display: none;
+}
+
+/* "As atividades aparecem depois de escolher o mês." (só com JavaScript) */
+.atividades-escolha .atividades-escolha__aviso {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--raio);
+  background-color: var(--pedra);
+  color: var(--texto);
+}
+
+/* Cada atividade: a caixa de escolha e, por baixo, os detalhes (o dia e, nos pacotes, as pessoas). */
+.opcao__marcar {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
+  min-height: 44px;
   padding: 0.4rem 0;
   cursor: pointer;
 }
 
-.opcao input {
+.opcao__marcar input {
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.25rem;
   accent-color: var(--verde);
 }
 
-/* Opção escondida pelo filtro do mês (o display: flex anularia o hidden). */
-.opcao[hidden] {
+.opcao__marcar small {
+  display: block;
+  color: var(--suave);
+}
+
+/* Sem JavaScript, os detalhes ficam todos visíveis e o PHP valida.
+   Com JavaScript (js/reservar.js), só aparecem os da atividade marcada. */
+/* No telemóvel, os detalhes ficam numa só coluna, com a largura toda. */
+.opcao__detalhes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin: 0.35rem 0 0.9rem 0;
+  padding: 1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background-color: var(--creme);
+}
+
+/* O display: grid anularia o atributo hidden. */
+.opcao__detalhes[hidden] {
   display: none;
 }
 
-.opcao small {
-  display: block;
-  color: var(--suave);
+.opcao__detalhes .campo label {
+  font-size: 0.875rem;
+}
+
+.opcao__detalhes .campo input,
+.opcao__detalhes .campo select {
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+.opcao__largo {
+  grid-column: 1 / -1;
+}
+
+.atividades-escolha p.opcao__nota {
+  margin: 0;
+  font-size: 0.875rem;
 }
 
 .formulario__botoes {
@@ -162,25 +256,6 @@
   margin: 0;
   font-size: 0.88rem;
   color: var(--suave);
-}
-
-.atividades-escolha .campo {
-  margin-bottom: 1rem;
-}
-
-.atividades-escolha .atividades-escolha__titulo {
-  margin: 1rem 0 0.25rem;
-  font-family: var(--letra);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--texto);
-}
-
-.atividades-escolha__aviso {
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: var(--raio);
-  background-color: var(--pedra);
 }
 
 /* Contactos e mapa */
@@ -196,7 +271,7 @@
 }
 
 .contactos dt {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -230,11 +305,21 @@
     column-gap: 1.25rem;
   }
 
+  .formulario__titulo,
+  .formulario__nota,
+  .formulario .aviso,
   .campo--largo,
   .atividades-escolha,
   .formulario__botoes,
   .formulario__aviso {
     grid-column: 1 / -1;
+  }
+
+  /* Duas colunas iguais, com os campos alinhados por baixo
+     mesmo quando um dos títulos ocupa duas linhas. */
+  .opcao__detalhes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 1.8rem;
   }
 }
 
@@ -243,120 +328,5 @@
   .reservar {
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     gap: 4rem;
-  }
-}
-
-/* Detalhes dos pacotes extra */
-
-/* Pacote com detalhes: a caixa de escolha fica em .opcao__marcar */
-.opcao--pacote {
-  display: block;
-  padding: 0;
-  cursor: auto;
-}
-
-.opcao__marcar {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  padding: 0.4rem 0;
-  cursor: pointer;
-}
-
-.opcao__marcar input {
-  width: 1.15rem;
-  height: 1.15rem;
-  margin-top: 0.25rem;
-  accent-color: var(--verde);
-}
-
-.opcao__marcar small {
-  display: block;
-  color: var(--suave);
-}
-
-/* Os detalhes ficam escondidos (atributo hidden) até a pessoa escolher o pacote.
-   O JavaScript (js/reservar.js) tira o hidden. */
-/* No telemóvel, os detalhes ficam numa só coluna, com a largura toda. */
-.pacote-detalhes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: end;
-  gap: 0.75rem 1rem;
-  margin: 0.35rem 0 0.9rem 0;
-  padding: 1rem;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  background-color: var(--creme);
-}
-
-.pacote-detalhes[hidden] {
-  display: none;
-}
-
-.atividades-escolha .pacote-detalhes .campo {
-  margin-bottom: 0;
-}
-
-.pacote-detalhes .campo label {
-  font-size: 0.85rem;
-}
-
-/* Anula o tamanho das caixas de escolha (.opcao input) nestes campos */
-.opcao--pacote .pacote-detalhes .campo input,
-.opcao--pacote .pacote-detalhes .campo select {
-  width: 100%;
-  height: auto;
-  margin-top: 0;
-  min-height: 44px;
-  padding: 0.55rem 0.7rem;
-  font-size: 0.95rem;
-}
-
-.pacote-detalhes__largo {
-  grid-column: 1 / -1;
-}
-
-.pacote-detalhes__escolhas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.1rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.pacote-detalhes__escolhas legend {
-  width: 100%;
-  margin-bottom: 0.35rem;
-  padding: 0;
-  font-size: 0.85rem;
-}
-
-.pacote-detalhes__escolhas label {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.92rem;
-  cursor: pointer;
-}
-
-.pacote-detalhes__escolhas input {
-  width: 1.05rem;
-  height: 1.05rem;
-  accent-color: var(--verde);
-}
-
-.atividades-escolha p.pacote-detalhes__nota {
-  margin: 0;
-  font-size: 0.85rem;
-}
-
-/* A partir de 600px: duas colunas iguais, com os campos alinhados por baixo
-   mesmo quando um dos títulos ocupa duas linhas. */
-@media (min-width: 600px) {
-  .pacote-detalhes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-left: 1.8rem;
   }
 }
