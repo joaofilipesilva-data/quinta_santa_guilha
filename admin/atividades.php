@@ -101,7 +101,7 @@ if ($erroBd === '') {
       <h1>Atividades</h1>
       <a class="botao" href="editar-atividade.php">+ Nova atividade</a>
     </div>
-    <p class="admin-conteudo__nota">As atividades aparecem em O ano na quinta e no formulário de reserva. As arquivadas deixam de aparecer no site, mas continuam nos pedidos antigos. Os pacotes extra estão escritos à mão no código.</p>
+    <p class="admin-conteudo__nota">As atividades aparecem em O ano na quinta e no formulário de reserva. As arquivadas deixam de aparecer no site, mas continuam nos pedidos antigos. Os pacotes extra não se editam aqui.</p>
 
 <?php if ($flash !== '') { ?>
     <p class="aviso aviso--sucesso" role="status"><?= htmlspecialchars($flash) ?></p>
